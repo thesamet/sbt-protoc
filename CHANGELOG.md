@@ -1,6 +1,9 @@
 # Changelog
 
 ## [Unreleased]
+* Infer runtime dependencies from `Test / PB.targets` in Test scope, allowing
+  test-only protobuf builds without Compile targets or explicit runtime dependencies.
+  (scalapb/ScalaPB#1750)
 
 ## [1.1.0-RC3]
 
