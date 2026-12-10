@@ -24,9 +24,9 @@ version of a user's application.
 - Build the sbt 2 artifact with Scala 3.9 LTS (currently 3.9.0). Do not automatically
   upgrade to a newer minor line: an older Scala compiler is not
   guaranteed to consume TASTy emitted by a newer minor compiler.
-- Keep the repository's build launcher (`project/build.properties`) on sbt 1.x
-  while using the existing cross-build to publish sbt 1 and sbt 2 artifacts.
-  Moving the launcher to sbt 2 requires a deliberate build migration.
+- Run the repository build on sbt 2 (`project/build.properties`). The published
+  artifacts cross-build against their own sbt versions. Keep the Scala 2.12
+  scripted runner on sbt 1 independently of the build launcher.
 - `pluginCrossBuild / sbtVersion` declares the minimum supported sbt versions:
   currently 1.9.9 and 2.1.0. The `sbt2` value in `build.sbt` also selects the sbt 2
   scripted-test version. Do not raise these baselines just to fix a dependency
@@ -48,9 +48,9 @@ compiler updates are not constrained to the plugin's Scala 2.12 line.
 Relevant checks:
 
 ```sh
-sbt '+ test' '+ scalafmtCheckAll' scalafmtSbtCheck
-sbt 'set scriptedSbt := "1.9.9"' scripted
-sbt '++ 3.x' scriptedTestSbt2
+sbt '+ test; + scalafmtCheckAll; scalafmtSbtCheck'
+sbt 'set scriptedSbt := "1.9.9"; scripted'
+sbt '++ 3.x; scriptedTestSbt2'
 ```
 
 References:

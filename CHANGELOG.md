@@ -4,6 +4,7 @@
 * Infer runtime dependencies from `Test / PB.targets` in Test scope, allowing
   test-only protobuf builds without Compile targets or explicit runtime dependencies.
   (scalapb/ScalaPB#1750)
+* Run the repository build on sbt 2.1.2 and cross-publish for sbt 1 and sbt 2.
 
 ## [1.1.0-RC3]
 
