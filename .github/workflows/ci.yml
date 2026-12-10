@@ -38,14 +38,14 @@ jobs:
     - name: Format check
       if: ${{ runner.os == 'Linux' }}
       run: |
-        sbt "+ scalafmtCheckAll" scalafmtSbtCheck
+        sbt "+ scalafmtCheckAll; scalafmtSbtCheck"
   scripted:
     runs-on: ${{matrix.os}}
     strategy:
       fail-fast: false
       matrix:
         os: ["ubuntu-latest", "macos-latest", "windows-latest"]
-        scripted-sbt: ["1.9.9", "1.10.7", "1.12.9", "project"]
+        scripted-sbt: ["1.9.9", "1.10.7", "1.12.9", "default"]
 
     steps:
     - uses: actions/checkout@v7
@@ -63,16 +63,15 @@ jobs:
           ~/.cache/coursier
         key: ${{ runner.os }}-sbt-${{ hashFiles('**/*.sbt') }}
     - name: Compile and run scripted tests with older version
-      if: ${{ matrix.scripted-sbt != 'project' }}
+      if: ${{ matrix.scripted-sbt != 'default' }}
       env:
         SCRIPTED_SBT: ${{ matrix.scripted-sbt }}
       run: |
-       sbt "set scriptedSbt := \"$SCRIPTED_SBT\"" scripted
+       sbt "set scriptedSbt := \"$SCRIPTED_SBT\"; scripted"
       shell: bash
-    - name: Compile and run scripted tests with project version
-      if: ${{ matrix.scripted-sbt == 'project' }}
-      run: |
-       sbt "set scriptedSbt := sbtVersion.value" scripted
+    - name: Compile and run scripted tests with the default sbt 1 version
+      if: ${{ matrix.scripted-sbt == 'default' }}
+      run: sbt scripted
       shell: bash
   sbt2:
     runs-on: ubuntu-latest
@@ -97,7 +96,7 @@ jobs:
           ~/.ivy2/cache
           ~/.cache/coursier
         key: ${{ runner.os }}-sbt-${{ hashFiles('**/*.sbt') }}
-    - run: sbt "++ 3.x" test scriptedTestSbt2
+    - run: sbt "++ 3.x; test; scriptedTestSbt2"
 
   # Single final job for mergify.
   ci-passed:

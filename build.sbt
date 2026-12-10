@@ -21,6 +21,8 @@ scalacOptions ++= {
 // Minimum supported sbt 2; raising this is a compatibility decision (see AGENTS.md).
 def sbt2 = "2.1.0"
 
+def sbt1ScriptedRunner = "1.13.1"
+
 scalaVersion := "2.12.21"
 
 crossScalaVersions := Seq("2.12.21", "3.9.0")
@@ -73,23 +75,21 @@ pluginCrossBuild / sbtVersion := {
 scriptedSbt := {
   scalaBinaryVersion.value match {
     case "2.12" =>
-      sbtVersion.value
+      sbt1ScriptedRunner
     case _ =>
       sbt2
   }
 }
 
-// Keep the scripted runner current when testing older sbt 1 consumers: the
-// fixtures use glob assertions that the 1.9.9 runner treats as literal paths.
-// Only the test harness changes; sbt-launch still follows scriptedSbt, and the
-// published plugin's minimum sbt version remains pluginCrossBuild / sbtVersion.
+// Use the sbt 1 runner for Scala 2.12 even when the build runs on sbt 2.
+// The runner supports glob assertions while scriptedSbt selects the sbt version
+// launched in the fixtures, including sbt 1.9.9.
 libraryDependencies := {
-  val dependencies  = libraryDependencies.value
-  val runnerVersion = sbtVersion.value
+  val dependencies = libraryDependencies.value
   if (scalaBinaryVersion.value == "2.12")
     dependencies.map { dependency =>
       if (dependency.organization == "org.scala-sbt" && dependency.name == "scripted-sbt")
-        dependency.withRevision(runnerVersion)
+        dependency.withRevision(sbt1ScriptedRunner)
       else dependency
     }
   else dependencies
@@ -98,17 +98,17 @@ libraryDependencies := {
 inThisBuild(
   List(
     organization := "com.thesamet",
-    homepage     := Some(url("https://github.com/thesamet/sbt-protoc")),
+    homepage     := Some(uri("https://github.com/thesamet/sbt-protoc")),
     licenses     := List(
       "Apache-2.0" ->
-        url("http://www.apache.org/licenses/LICENSE-2.0")
+        uri("http://www.apache.org/licenses/LICENSE-2.0")
     ),
     developers := List(
       Developer(
         "thesamet",
         "Nadav Samet",
         "thesamet@gmail.com",
-        url("https://www.thesamet.com")
+        uri("https://www.thesamet.com")
       )
     )
   )
