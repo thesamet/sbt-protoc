@@ -46,6 +46,13 @@ jobs:
       matrix:
         os: ["ubuntu-latest", "macos-latest", "windows-latest"]
         scripted-sbt: ["1.9.9", "1.10.7", "1.12.9", "default"]
+        # Split the macOS checks between the arm64 and Intel runner pools.
+        exclude:
+          - os: macos-latest
+            scripted-sbt: default
+        include:
+          - os: macos-26-intel
+            scripted-sbt: default
 
     steps:
     - uses: actions/checkout@v7
@@ -61,7 +68,7 @@ jobs:
           ~/.sbt
           ~/.ivy2/cache
           ~/.cache/coursier
-        key: ${{ runner.os }}-sbt-${{ hashFiles('**/*.sbt') }}
+        key: ${{ runner.os }}-${{ runner.arch }}-sbt-${{ hashFiles('**/*.sbt') }}
     - name: Compile and run scripted tests with older version
       if: ${{ matrix.scripted-sbt != 'default' }}
       env:
