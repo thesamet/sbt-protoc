@@ -24,12 +24,13 @@ Installation
 ```scala
 addSbtPlugin("com.thesamet" % "sbt-protoc" % "1.1.0")
 
-libraryDependencies += "com.thesamet.scalapb" %% "compilerplugin" % "0.11.21"
 ```
 
 sbt-protoc 1.1.0 supports sbt 1.9.9 or later on sbt 1 and sbt 2.1.0 or later
-on sbt 2. If you use ScalaPB with sbt 2, use compilerplugin 0.11.21 or a compatible
-newer version. Keep the generator and runtime on the same ScalaPB version.
+on sbt 2. To generate Scala with ScalaPB, add a `compilerplugin` built against
+`protoc-bridge` 0.10.x. Use ScalaPB 0.11.22 or later on the 0.11 line.
+Keep the generator and runtime on the same ScalaPB version.
+[ScalaPB installation guide](https://scalapb.github.io/docs/installation/)
 
 **Step 2: add to `build.sbt`:**
 

@@ -11,6 +11,8 @@
   Use an explicit protoc and compatible Java runtime pair for Protobuf Editions.
 * Add optional content-hash caching for generated protobuf sources and shared
   proto extraction. The new cache format causes a one-time regeneration.
+* Use protoc-bridge 0.10.0. ScalaPB 0.11 users should upgrade the generator and
+  runtime to 0.11.22 before updating sbt-protoc.
 * Improve sandboxed generator class loading and sbt 2 generation caching.
 * Infer runtime dependencies from `Test / PB.targets` in Test scope, allowing
   test-only protobuf builds without Compile targets or explicit runtime dependencies.
