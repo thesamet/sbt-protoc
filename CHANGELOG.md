@@ -1,6 +1,17 @@
 # Changelog
 
 ## [Unreleased]
+
+## [1.1.0]
+
+* Support sbt 1.9.9 and later on the sbt 1 line and sbt 2.1.0 and later on the
+  sbt 2 line. The sbt 2 plugin is built with Scala 3.9 LTS. The application's
+  Scala version is independent of the plugin compiler version.
+* Default to protoc 3.25.9 and align the default Java and Kotlin runtimes.
+  Use an explicit protoc and compatible Java runtime pair for Protobuf Editions.
+* Add optional content-hash caching for generated protobuf sources and shared
+  proto extraction. The new cache format causes a one-time regeneration.
+* Improve sandboxed generator class loading and sbt 2 generation caching.
 * Infer runtime dependencies from `Test / PB.targets` in Test scope, allowing
   test-only protobuf builds without Compile targets or explicit runtime dependencies.
   (scalapb/ScalaPB#1750)

@@ -22,10 +22,14 @@ Installation
 **Step 1: create `project/protoc.sbt` with:**
 
 ```scala
-addSbtPlugin("com.thesamet" % "sbt-protoc" % "1.0.7")
+addSbtPlugin("com.thesamet" % "sbt-protoc" % "1.1.0")
 
-libraryDependencies += "com.thesamet.scalapb" %% "compilerplugin" % "0.10.10"
+libraryDependencies += "com.thesamet.scalapb" %% "compilerplugin" % "0.11.21"
 ```
+
+sbt-protoc 1.1.0 supports sbt 1.9.9 or later on sbt 1 and sbt 2.1.0 or later
+on sbt 2. If you use ScalaPB with sbt 2, use compilerplugin 0.11.21 or a compatible
+newer version. Keep the generator and runtime on the same ScalaPB version.
 
 **Step 2: add to `build.sbt`:**
 
