@@ -26,6 +26,7 @@ jobs:
       with:
         java-version: 17
         distribution: temurin
+    - uses: scalapb/.github/sbt-dependencies@7cdc55731ac800b260bc5a17a8fb78ebfa3dba27
     - uses: sbt/setup-sbt@v1
     # Includes the Scala 2.12/sbt 1 and Scala 3/sbt 2 plugin dependencies.
     - uses: scalacenter/sbt-dependency-submission@v3.2.3
