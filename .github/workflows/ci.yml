@@ -15,15 +15,8 @@ jobs:
       with:
         java-version: 17
         distribution: temurin
+    - uses: scalapb/.github/sbt-dependencies@7cdc55731ac800b260bc5a17a8fb78ebfa3dba27
     - uses: sbt/setup-sbt@v1
-    - name: Mount caches
-      uses: actions/cache@v6
-      with:
-        path: |
-          ~/.sbt
-          ~/.ivy2/cache
-          ~/.cache/coursier
-        key: ${{ runner.os }}-sbt-${{ hashFiles('**/*.sbt') }}
     - name: Remove native tests (Windows only)
       if: ${{ runner.os == 'Windows' }}
       run: |
@@ -60,15 +53,10 @@ jobs:
       with:
         java-version: 17
         distribution: temurin
-    - uses: sbt/setup-sbt@v1
-    - name: Mount caches
-      uses: actions/cache@v6
+    - uses: scalapb/.github/sbt-dependencies@7cdc55731ac800b260bc5a17a8fb78ebfa3dba27
       with:
-        path: |
-          ~/.sbt
-          ~/.ivy2/cache
-          ~/.cache/coursier
-        key: ${{ runner.os }}-${{ runner.arch }}-sbt-${{ hashFiles('**/*.sbt') }}
+        scope: scripted-${{ matrix.scripted-sbt }}
+    - uses: sbt/setup-sbt@v1
     - name: Compile and run scripted tests with older version
       if: ${{ matrix.scripted-sbt != 'default' }}
       env:
@@ -92,17 +80,10 @@ jobs:
       with:
         java-version: ${{ matrix.java }}
         distribution: temurin
-    - uses: sbt/setup-sbt@v1
-    # Reuse launcher and dependency downloads across the sbt 2 JDK matrix too.
-    # Cold launcher downloads have failed with Maven Central HTTP 429 responses.
-    - name: Mount caches
-      uses: actions/cache@v6
+    - uses: scalapb/.github/sbt-dependencies@7cdc55731ac800b260bc5a17a8fb78ebfa3dba27
       with:
-        path: |
-          ~/.sbt
-          ~/.ivy2/cache
-          ~/.cache/coursier
-        key: ${{ runner.os }}-sbt-${{ hashFiles('**/*.sbt') }}
+        scope: sbt2
+    - uses: sbt/setup-sbt@v1
     - run: sbt "++ 3.x; test; scriptedTestSbt2"
 
   # Single final job for mergify.
