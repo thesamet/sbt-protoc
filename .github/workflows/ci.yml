@@ -45,7 +45,7 @@ jobs:
       fail-fast: false
       matrix:
         os: ["ubuntu-latest", "macos-latest", "windows-latest"]
-        scripted-sbt: ["1.9.9", "1.10.7", "1.12.9", "default"]
+        scripted-sbt: ["1.13.2", "1.10.7", "1.12.9", "default"]
         # Split the macOS checks between the arm64 and Intel runner pools.
         exclude:
           - os: macos-latest
